@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Ciudadano</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <img src="img/logo.png" class="header-logo" alt="Logo">
+            <h2>Sistema de Gestión Ciudadana</h2>
+        </div>
+
+        <button id="logoutBtn" class="btn-logout">Cerrar Sesión</button>
+    </div>
+
+    <!-- CONTENEDOR GENERAL -->
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h3>Menú</h3>
+            <ul>
+                <li class="active">Ciudadanos</li>
+                <li>Funcionarios</li>
+            </ul>
+        </aside>
+
+        <!-- CONTENIDO -->
+        <main class="content">
+
+            <!-- TARJETAS SUPERIORES -->
+            <div class="cards">
+                <div class="card">
+                    <h4>Total Ciudadanos</h4>
+                    <p id="totalCiudadanos">0</p>
+                </div>
+
+                <div class="card">
+                    <h4>Total Funcionarios</h4>
+                    <p id="totalFuncionarios">0</p>
+                </div>
+
+                <div class="card">
+                    <h4>Reportes Generados</h4>
+                    <p id="totalReportes">0</p>
+                </div>
+            </div>
+
+            <!-- BLOQUE DE CIUDADANOS -->
+            <div class="block">
+                <h2>Listado de Ciudadanos</h2>
+
+                <input type="text" class="input" id="filterInput" placeholder="Filtrar por apellido...">
+
+                <button id="btnBuscar" class="btn-report">Buscar</button>
+                <button id="btnPDF" class="btn-report">Generar PDF</button>
+
+                <div class="table-container">
+                    <table class="table" id="tablaCiudadanos">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Apellido</th>
+                                <th>Documento</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BLOQUE DE FUNCIONARIOS -->
+            <div class="block">
+                <h2>Gestión de Funcionarios</h2>
+
+                <button id="btnCargarFuncionarios" class="btn-report">Cargar Funcionarios</button>
+
+                <div class="table-container">
+                    <table class="table" id="tablaFuncionarios">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Rango</th>
+                                <th>Identificación</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- LIBRERÍAS PARA PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- FIREBASE Y DASHBOARD -->
+    <script type="module" src="firebase.js"></script>
+    <script type="module" src="dashboard.js"></script>
+
+</body>
+</html>

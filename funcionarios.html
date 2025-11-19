@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body onload="protegerPagina(); cargarFuncionarios()">
+
+<div class="navbar">
+  <h3>Funcionarios</h3>
+  <button class="btn" style="width:120px" onclick="auth.signOut()">Salir</button>
+</div>
+
+<div class="sidebar">
+  <a href="dashboard.html">Inicio</a>
+  <a href="ciudadanos.html">Ciudadanos</a>
+</div>
+
+<div class="content">
+  <h2>Agregar Funcionario</h2>
+
+  <input class="input" id="nombre" placeholder="Nombre">
+  <input class="input" id="rango" placeholder="Rango">
+
+  <button class="btn" style="width:200px" onclick="agregarFuncionario()">Guardar</button>
+
+  <h2 style="margin-top:30px;">Listado</h2>
+  <div id="lista"></div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script src="firebase.js"></script>
+<script src="auth.js"></script>
+<script src="funcionarios.js"></script>
+
+</body>
+</html>

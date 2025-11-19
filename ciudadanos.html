@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body onload="protegerPagina(); cargarCiudadanos()">
+
+<div class="navbar">
+  <h3>Ciudadanos</h3>
+  <button class="btn" style="width:120px" onclick="auth.signOut()">Salir</button>
+</div>
+
+<div class="sidebar">
+  <a href="dashboard.html">Inicio</a>
+  <a href="funcionarios.html">Funcionarios</a>
+</div>
+
+<div class="content">
+
+  <h2>Filtrar ciudadanos</h2>
+
+  <select id="departamento" class="input" onchange="cargarCiudadanos()">
+    <option value="">Todos</option>
+    <option value="ANTIOQUIA">Antioquia</option>
+    <option value="CUNDINAMARCA">Cundinamarca</option>
+  </select>
+
+  <button class="btn" style="margin-top:10px;width:200px" onclick="exportarPDF()">Exportar PDF</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Documento</th>
+        <th>Departamento</th>
+      </tr>
+    </thead>
+    <tbody id="tabla"></tbody>
+  </table>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script src="firebase.js"></script>
+<script src="auth.js"></script>
+<script src="ciudadanos.js"></script>
+
+<script src="libs/jspdf.umd.min.js"></script>
+<script src="libs/html2canvas.min.js"></script>
+
+</body>
+</html>
